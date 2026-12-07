@@ -280,6 +280,10 @@ button { font: inherit; color: inherit; }
 .facts dt { font: 500 12px/1.2 var(--font-pixel); color: var(--muted-ink); }
 .facts dd { margin: 4px 0 0; font: 400 28px/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .sheet .actions { margin-top: 18px; }
+.now { display: flex; align-items: center; gap: 10px; background: #fff8e8; border: 2.5px dashed var(--ink); border-radius: 12px; padding: 8px 12px; font: 500 14px/1.4 var(--font-pixel); }
+.sheet p.now { margin-top: 14px; font-size: 14px; }
+.now__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #39d98a; box-shadow: 0 0 0 3px rgba(57, 217, 138, .3); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(57, 217, 138, 0); } }
 .sheet .small { font-size: 13px; color: var(--muted-ink); }
 .plist { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .plist li {
@@ -317,7 +321,7 @@ button { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .cart__float, .piko__body, .piko.wave #armR, .piko .app__scan, .dialog__text .caret { animation: none !important; }
-  .panel.is-open, .sheet[open] { animation: none; }
+  .panel.is-open, .sheet[open], .now__dot { animation: none; }
   .scene__bg { transition: none; }
 }
 </style>
@@ -439,7 +443,7 @@ button { font: inherit; color: inherit; }
   <div class="panel__bar">
     <div class="panel__nav">
       <button type="button" class="iconbtn" id="pPrev">‹</button>
-      <span id="pCount">1 / 10</span>
+      <span id="pCount">1 / 11</span>
       <button type="button" class="iconbtn" id="pNext">›</button>
     </div>
     <button type="button" class="iconbtn" id="pClose">✕</button>
@@ -463,16 +467,18 @@ button { font: inherit; color: inherit; }
     </div>
     <p class="lede" id="aLede"></p>
     <p id="aBody"></p>
+    <p class="now"><span class="now__dot" aria-hidden="true"></span><span id="aNow"></span></p>
     <ul class="stack">
-      <li>TypeScript</li><li>React</li><li>JavaScript</li><li>C#</li><li>WPF</li><li>C++</li><li>Python</li><li>Arduino / ESP32</li>
+      <li>TypeScript</li><li>React</li><li>JavaScript</li><li>Rust</li><li>Tauri</li><li>C#</li><li>WPF</li><li>C++</li><li>Python</li><li>Arduino / ESP32</li>
     </ul>
     <dl class="facts">
-      <div><dt id="fProjects"></dt><dd>10</dd></div>
+      <div><dt id="fProjects"></dt><dd id="fProjectsN">11</dd></div>
       <div><dt id="fSites"></dt><dd>7</dd></div>
-      <div><dt id="fLangs"></dt><dd>3</dd></div>
+      <div><dt id="fLangs"></dt><dd>4</dd></div>
     </dl>
     <div class="actions">
       <a class="btn btn--main" style="--c:#a9b3f5" href="https://github.com/Cafu1107" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://dorahacks.io/builder/cafu1107" target="_blank" rel="noopener">DoraHacks ↗</a>
       <button type="button" class="btn" id="aList"></button>
     </div>
     <p class="small" id="aCredit"></p>
@@ -501,6 +507,7 @@ button { font: inherit; color: inherit; }
       <li><a href="https://github.com/Cafu1107/Wifi">Wifi</a>: show the Wi-Fi passwords saved on a Windows PC.</li>
       <li><a href="https://github.com/Cafu1107/pota">Pota</a>: live basketball scores from 18 leagues.</li>
       <li><a href="https://github.com/Cafu1107/skorboard">Skorboard</a>: a courtside basketball scoreboard on your phone.</li>
+      <li><a href="https://github.com/Cafu1107/mimik">Mimik</a>: use your computer with your face, hands-free.</li>
       <li><a href="https://github.com/Cafu1107/sunseat">Sunseat</a>: which car seat will the sun hit?</li>
       <li><a href="https://github.com/Cafu1107/komponent-depo">Komponent Depo</a>: inventory for electronic parts.</li>
       <li><a href="https://github.com/Cafu1107/DeleteSpace">DeleteSpace</a>: strip spaces from a text file.</li>
@@ -540,6 +547,11 @@ button { font: inherit; color: inherit; }
       tags: ['HTML', 'CSS', 'JavaScript', { tr: 'Tek dosya', en: 'Single file' }],
       tr: { tag: 'Sahada telefondan skorbord', desc: 'Basketbol maçını telefondan yönet: oyun saati, hücum süresi, faul, mola ve oyuncu istatistikleri, üçlükte 3D animasyon. Tek HTML dosyası, kurulum yok.' },
       en: { tag: 'A courtside scoreboard on your phone', desc: 'Run a basketball game from your phone: game clock, shot clock, fouls, timeouts, player stats and a 3D animation for threes. One HTML file, nothing to install.' } },
+    { id: 'mimik', name: 'Mimik', mono: 'MI', c: '#c6f135', x: 50, y: 27, tilt: -3,
+      dl: GH + 'mimik/releases/latest', repo: 'mimik', shot: 'mimik',
+      tags: ['TypeScript', 'React', 'Rust', 'Tauri 2', 'MediaPipe', { tr: 'Hackathon projesi', en: 'Hackathon project' }],
+      tr: { tag: 'Bilgisayarını yüzünle kullan', desc: 'Elini kullanamayan insanlar için: imleci gözlerinle ya da başınla yönet, gülümseme, kaş kaldırma, göz kırpma gibi mimiklerle tıkla. Sıradan bir webcam yeter; yapay zekâ cihazda çalışır, görüntü bilgisayardan çıkmaz.' },
+      en: { tag: 'Use your computer with your face', desc: 'For people who cannot use their hands: move the pointer with your eyes or head and click with expressions like a smile, raised eyebrows or a wink. An ordinary webcam is enough; the AI runs on the device and the video never leaves it.' } },
     { id: 'sunseat', name: 'Sunseat', mono: 'SU', c: '#ffd23f', x: 62, y: 27, tilt: -5,
       site: 'https://cafu1107.github.io/sunseat/', repo: 'sunseat', shot: 'sunseat',
       tags: ['JavaScript', 'Leaflet', 'OSRM', 'Open-Meteo', 'PWA'],
@@ -589,8 +601,9 @@ button { font: inherit; color: inherit; }
       credit: 'Oda görseli yapay zekâ ile üretildi · Piko kodla çizildi',
       cartLabel: p => p.name + ': ' + p.tr.tag,
       aTitle: 'Merhaba, ben Cafu',
-      aLede: 'Webcam, mouse, format ve elektronik atölyesi için; şişkin, sürekli arka planda çalışan programların yerini alan sade ve açık kaynak araçlar geliştiriyorum.',
+      aLede: 'Webcam, mouse, elsiz bilgisayar kontrolü, format ve elektronik atölyesi için; şişkin, sürekli arka planda çalışan programların yerini alan sade ve açık kaynak araçlar geliştiriyorum.',
       aBody: 'Bu odadaki her kartuş gerçek bir proje: çoğunun canlı sitesi var, hepsinin kodu GitHub\'da açık. Piko\'ya tak, bak, beğendiysen bir yıldız bırak.',
+      aNow: 'Şu an: QDay Aevum Builder Challenge hackathonu için yapay zekâ ajanlarının güvenle kullanabileceği bir stablecoin ödeme uygulaması geliştiriyorum.',
       fProjects: 'açık proje', fSites: 'canlı site', fLangs: 'Windows uygulaması',
       aList: 'Tüm projeler', lTitle: 'Tüm projeler',
       lLede: 'Oyun oynamadan hepsine bakmak istersen: isme tıklarsan Piko o kartuşu takar.',
@@ -618,8 +631,9 @@ button { font: inherit; color: inherit; }
       credit: 'Room picture made with AI · Piko drawn in code',
       cartLabel: p => p.name + ': ' + p.en.tag,
       aTitle: 'Hi, I\'m Cafu',
-      aLede: 'I build small, focused, open-source tools that replace bloated software: for webcams, gaming mice, Windows reinstalls and electronics workbenches.',
+      aLede: 'I build small, focused, open-source tools that replace bloated software: for webcams, gaming mice, hands-free computer control, Windows reinstalls and electronics workbenches.',
       aBody: 'Every cartridge in this room is a real project. Most have a live site and all of the code is on GitHub. Plug one into Piko, have a look, and leave a star if you like it.',
+      aNow: 'Now: building a stablecoin payment app that AI agents can use safely, for the QDay Aevum Builder Challenge hackathon.',
       fProjects: 'public projects', fSites: 'live sites', fLangs: 'Windows apps',
       aList: 'All projects', lTitle: 'All projects',
       lLede: 'Want to skip the game? Here they all are. Click a name and Piko plugs that cartridge in.',
@@ -1003,7 +1017,8 @@ button { font: inherit; color: inherit; }
     $('credit').textContent = l.credit;
     $('sceneBg').setAttribute('aria-label', l.roomAlt);
     $('pPrev').setAttribute('aria-label', l.prev); $('pNext').setAttribute('aria-label', l.next); $('pClose').setAttribute('aria-label', l.close);
-    ['aTitle', 'aLede', 'aBody', 'fProjects', 'fSites', 'fLangs', 'aList', 'lTitle', 'lLede', 'aCredit'].forEach(k => { $(k).textContent = l[k]; });
+    $('fProjectsN').textContent = PROJECTS.length;
+    ['aTitle', 'aLede', 'aBody', 'aNow', 'fProjects', 'fSites', 'fLangs', 'aList', 'lTitle', 'lLede', 'aCredit'].forEach(k => { $(k).textContent = l[k]; });
     $('aClose').setAttribute('aria-label', lang === 'tr' ? 'Kapat' : 'Close'); $('lClose').setAttribute('aria-label', lang === 'tr' ? 'Kapat' : 'Close');
     labelCarts(); hint(); applyMute(); renderList();
     if (lastSay) say(lastSay.key, lastSay.p);
